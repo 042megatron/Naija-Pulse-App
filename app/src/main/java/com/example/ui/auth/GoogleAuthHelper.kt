@@ -82,7 +82,7 @@ fun attemptAutoSignIn(
 fun onGoogleSignInClicked(
     context: Context,
     credentialManager: CredentialManager,
-    onAuthSuccess: () -> Unit,
+    onAuthSuccess: (isNewUser: Boolean) -> Unit,
     onAuthError: (String) -> Unit,
     scope: CoroutineScope,
     onAuthCancelled: () -> Unit = {}
@@ -107,8 +107,11 @@ fun onGoogleSignInClicked(
             val cred = credentialManager.getCredential(activity, request).credential
             if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
                 val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
-                Firebase.auth.signInWithCredential(GoogleAuthProvider.getCredential(token, null)).await()
-                onAuthSuccess()
+                val authResult = Firebase.auth
+                    .signInWithCredential(GoogleAuthProvider.getCredential(token, null))
+                    .await()
+                val isNewUser = authResult.additionalUserInfo?.isNewUser == true
+                onAuthSuccess(isNewUser)
             } else {
                 onAuthError("Unexpected credential type returned.")
             }

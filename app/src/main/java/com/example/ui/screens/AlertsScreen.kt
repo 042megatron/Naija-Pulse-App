@@ -35,6 +35,7 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.Send
+import androidx.compose.material.icons.rounded.Swipe
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -98,6 +99,7 @@ fun AlertsScreen(
     onSendTestAlert: () -> Unit,
     onClearAlertLogs: () -> Unit,
     onAlertArticleClick: (String) -> Unit,
+    onReplayQuickTour: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -659,6 +661,18 @@ fun AlertsScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    TextButton(
+                        onClick = onReplayQuickTour,
+                        modifier = Modifier.testTag("replay_quick_tour_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Swipe,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Replay 5-Step Quick Tour")
+                    }
                 }
             }
         }

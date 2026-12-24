@@ -570,6 +570,12 @@ class MainViewModel(
         }
     }
 
+    fun markTourCompleted() {
+        viewModelScope.launch {
+            prefsStore.setHasCompletedTour(true)
+        }
+    }
+
     fun sendTestAlert() {
         viewModelScope.launch {
             val sent = repository.sendTestAlert()

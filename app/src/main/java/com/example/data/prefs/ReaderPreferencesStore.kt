@@ -29,7 +29,8 @@ data class ReaderPreferences(
     val syncIntervalMinutes: Int = 30,
     val watchKeywords: Set<String> = setOf("CBN", "Naira", "Lagos", "Super Eagles", "Dangote", "AI"),
     val lastSyncTimestamp: Long = 0L,
-    val lastSucceededSources: Int = 0
+    val lastSucceededSources: Int = 0,
+    val hasCompletedTour: Boolean = false
 )
 
 class ReaderPreferencesStore(private val context: Context) {
@@ -48,6 +49,7 @@ class ReaderPreferencesStore(private val context: Context) {
         val LAST_SYNC_TS = longPreferencesKey("last_sync_ts")
         val LAST_SYNC_SOURCES = intPreferencesKey("last_sync_sources")
         val FX_RATES_JSON = stringPreferencesKey("fx_rates_json")
+        val HAS_COMPLETED_TOUR = booleanPreferencesKey("has_completed_tour")
     }
 
     private val defaultKeywords = setOf("CBN", "Naira", "Lagos", "Super Eagles", "Dangote", "AI")
@@ -70,7 +72,8 @@ class ReaderPreferencesStore(private val context: Context) {
             syncIntervalMinutes = prefs[Keys.SYNC_INTERVAL_MIN] ?: 30,
             watchKeywords = prefs[Keys.WATCH_KEYWORDS] ?: defaultKeywords,
             lastSyncTimestamp = prefs[Keys.LAST_SYNC_TS] ?: 0L,
-            lastSucceededSources = prefs[Keys.LAST_SYNC_SOURCES] ?: 0
+            lastSucceededSources = prefs[Keys.LAST_SYNC_SOURCES] ?: 0,
+            hasCompletedTour = prefs[Keys.HAS_COMPLETED_TOUR] ?: false
         )
     }
 
@@ -156,5 +159,11 @@ class ReaderPreferencesStore(private val context: Context) {
 
     suspend fun readCachedFxJson(): String {
         return context.readerDataStore.data.map { it[Keys.FX_RATES_JSON] ?: "" }.first()
+    }
+
+    suspend fun setHasCompletedTour(completed: Boolean) {
+        context.readerDataStore.edit { prefs ->
+            prefs[Keys.HAS_COMPLETED_TOUR] = completed
+        }
     }
 }

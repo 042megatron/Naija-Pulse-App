@@ -67,6 +67,7 @@ import com.example.notifications.NewsNotificationHelper
 import com.example.ui.ArticleAiSummaryState
 import com.example.ui.MainViewModel
 import com.example.ui.auth.AuthScreen
+import com.example.ui.components.QuickTourOverlay
 import com.example.ui.screens.AlertsScreen
 import com.example.ui.screens.ArticleReaderScreen
 import com.example.ui.screens.FeedScreen
@@ -109,6 +110,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val auth = remember { Firebase.auth }
             var currentUser by remember { mutableStateOf(auth.currentUser) }
+            var showQuickTour by remember { mutableStateOf(false) }
             val deepLinkArticleId by pendingArticleId.collectAsStateWithLifecycle()
 
             DisposableEffect(auth) {
@@ -125,7 +127,11 @@ class MainActivity : ComponentActivity() {
                 NaijaPulseTheme(darkThemeOverride = systemDark) {
                     Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { innerPadding ->
                         AuthScreen(
-                            onAuthSuccess = { currentUser = auth.currentUser },
+                            onAuthSuccess = { isNewUser, fromSignUp ->
+                                // Show quick tour strictly after Create Account (not Login).
+                                showQuickTour = fromSignUp || isNewUser
+                                currentUser = auth.currentUser
+                            },
                             modifier = Modifier.padding(innerPadding)
                         )
                     }
@@ -147,6 +153,14 @@ class MainActivity : ComponentActivity() {
                             userDisplayName = user.displayName.orEmpty(),
                             userEmail = user.email,
                             isDarkTheme = effectiveDark,
+                            showQuickTour = showQuickTour,
+                            onDismissQuickTour = {
+                                showQuickTour = false
+                                scopedViewModel.markTourCompleted()
+                            },
+                            onReplayQuickTour = {
+                                showQuickTour = true
+                            },
                             deepLinkArticleId = deepLinkArticleId,
                             onConsumeDeepLink = { pendingArticleId.value = null }
                         )
@@ -177,6 +191,9 @@ private fun NaijaPulseRoot(
     userDisplayName: String,
     userEmail: String?,
     isDarkTheme: Boolean,
+    showQuickTour: Boolean,
+    onDismissQuickTour: () -> Unit,
+    onReplayQuickTour: () -> Unit,
     deepLinkArticleId: String?,
     onConsumeDeepLink: () -> Unit
 ) {
@@ -459,6 +476,10 @@ private fun NaijaPulseRoot(
                                 onClearAlertLogs = viewModel::clearAlertLogs,
                                 onAlertArticleClick = { articleId ->
                                     navController.navigate(Routes.reader(articleId))
+                                },
+                                onReplayQuickTour = {
+                                    navigateToTab(Routes.FEED)
+                                    onReplayQuickTour()
                                 }
                             )
                         }
@@ -500,6 +521,10 @@ private fun NaijaPulseRoot(
                     }
                 }
             }
+        }
+
+        if (showQuickTour) {
+            QuickTourOverlay(onFinish = onDismissQuickTour)
         }
     }
 }
