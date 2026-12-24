@@ -1,0 +1,6 @@
+{
+  "name": "NaijaPulse",
+  "description": "Real-time Nigerian and global news, trend tracking, custom push alerts, and offline reading mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

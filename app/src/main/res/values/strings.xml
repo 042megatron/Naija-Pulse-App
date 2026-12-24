@@ -1,0 +1,58 @@
+<resources>
+    <string name="app_name">NaijaPulse</string>
+    <string name="nav_feed">Feed</string>
+    <string name="nav_trends">Trends</string>
+    <string name="nav_offline">Offline</string>
+    <string name="nav_alerts">Alerts</string>
+
+    <string name="brand_masthead">NaijaPulse</string>
+    <string name="brand_tagline">Nigeria &amp; World Edition</string>
+    <string name="live_indicator">LIVE</string>
+    <string name="breaking_badge">BREAKING</string>
+    <string name="offline_banner">Offline Mode · Reading cached edition</string>
+    <string name="syncing_banner">Updating live dispatches…</string>
+    <string name="search_news_hint">Search Nigerian &amp; global headlines…</string>
+    <string name="search_offline_hint">Search saved offline stories…</string>
+
+    <string name="region_all">All</string>
+    <string name="region_nigeria">Nigeria</string>
+    <string name="region_global">Global</string>
+    <string name="cat_all">Top</string>
+    <string name="cat_politics">Politics</string>
+    <string name="cat_economy">Economy</string>
+    <string name="cat_tech">Tech</string>
+    <string name="cat_sports">Sports</string>
+    <string name="cat_culture">Culture</string>
+    <string name="cat_world">World</string>
+
+    <string name="action_refresh">Refresh news</string>
+    <string name="action_search">Search</string>
+    <string name="action_clear_search">Clear search</string>
+    <string name="action_bookmark">Save for offline</string>
+    <string name="action_remove_bookmark">Remove saved story</string>
+    <string name="action_share">Share story</string>
+    <string name="action_open_browser">Read on original site</string>
+    <string name="action_back">Back</string>
+    <string name="action_download_edition">Download Full Edition</string>
+    <string name="action_clear_cache">Clear Unsaved Cache</string>
+    <string name="action_enable_notifications">Enable Push Alerts</string>
+    <string name="action_send_test_alert">Send Test Notification</string>
+    <string name="action_add_keyword">Add Watch Keyword</string>
+    <string name="action_retry">Try Again</string>
+    <string name="action_theme_toggle">Toggle theme</string>
+
+    <string name="empty_offline_title">Your offline shelf is ready</string>
+    <string name="empty_offline_subtitle">Bookmark any headline or tap Download Full Edition to read Nigerian and world news anytime without internet.</string>
+    <string name="empty_feed_title">No headlines cached yet</string>
+    <string name="empty_feed_subtitle">Connect to the internet to pull live stories from Channels TV, Punch, Premium Times, BBC, and Al Jazeera.</string>
+    <string name="empty_trends_title">Calculating live pulse</string>
+    <string name="empty_trends_subtitle">Trending topics across Nigeria and the globe appear automatically once fresh stories arrive.</string>
+    <string name="empty_alerts_history">No triggered alerts yet. When breaking stories match your topics or keywords, they will appear here and in your notification shade.</string>
+
+    <string name="notif_channel_nigeria_name">Nigeria Breaking News</string>
+    <string name="notif_channel_nigeria_desc">Urgent headlines and policy updates across Nigeria</string>
+    <string name="notif_channel_global_name">Global Flash News</string>
+    <string name="notif_channel_global_desc">Major international stories and breaking developments</string>
+    <string name="notif_channel_trends_name">Trending Topics</string>
+    <string name="notif_channel_trends_desc">Fast-rising topics and custom keyword watch alerts</string>
+</resources>

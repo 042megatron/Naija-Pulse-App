@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private reader profile and synced preferences for a signed-in NaijaPulse user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this profile."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Reader display name from Google Sign-In."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional email address from Google Sign-In (owner-only PII)."
+        },
+        "watchKeywords": {
+          "type": "array",
+          "description": "Bounded list (max 20) of custom push-alert watch keywords."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "watchKeywords", "createdAt", "updatedAt"]
+    },
+    "CloudSavedArticle": {
+      "title": "CloudSavedArticle",
+      "description": "Bookmarked news article synced to the reader's personal cloud shelf.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this saved article."
+        },
+        "title": {
+          "type": "string",
+          "description": "Article headline."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Article excerpt or summary."
+        },
+        "url": {
+          "type": "string",
+          "description": "Original publisher HTTPS/HTTP article URL."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Optional article thumbnail URL."
+        },
+        "sourceId": {
+          "type": "string",
+          "description": "Catalog ID of the news source."
+        },
+        "sourceName": {
+          "type": "string",
+          "description": "Display name of the news source."
+        },
+        "author": {
+          "type": "string",
+          "description": "Optional author name."
+        },
+        "region": {
+          "type": "string",
+          "enum": ["NIGERIA", "GLOBAL"],
+          "description": "News region classification."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["TOP", "POLITICS", "ECONOMY", "TECH", "SPORTS", "CULTURE", "WORLD"],
+          "description": "News category classification."
+        },
+        "publishedAtMs": {
+          "type": "integer",
+          "description": "Original publish epoch timestamp in milliseconds."
+        },
+        "readingMinutes": {
+          "type": "integer",
+          "description": "Estimated reading time in minutes."
+        },
+        "aiSummary": {
+          "type": "string",
+          "description": "Optional cached AI quick brief summary."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "summary",
+        "url",
+        "sourceId",
+        "sourceName",
+        "region",
+        "category",
+        "publishedAtMs",
+        "readingMinutes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile and synced keyword watchlist."
+    },
+    "/users/{userId}/savedArticles/{articleId}": {
+      "schema": { "$ref": "#/entities/CloudSavedArticle" },
+      "description": "Owner-isolated saved news articles synced across devices."
+    }
+  }
+}
